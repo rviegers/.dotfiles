@@ -1,6 +1,6 @@
 [opener]
 sioyek = [
-    { run = 'env QT_QPA_PLATFORM=xcb /home/reinmv/AppImages/sioyek.appimage %s', orphan = true, desc = "Sioyek", for = "linux" }
+    { run = '/home/reinmv/.local/bin/sioyek %s', orphan = true, desc = "Sioyek", for = "linux" }
 ]
 
 [open]
