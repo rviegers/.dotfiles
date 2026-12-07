@@ -165,7 +165,7 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "FocusLost" }, {
 })
 
 
--- Replace the existing Tinymist block in init.lua with this block.
+-- Completion
 vim.pack.add({
   { src = 'https://github.com/Saghen/blink.cmp', version = 'v1.10.2' },
 })
@@ -184,9 +184,20 @@ require('blink.cmp').setup({
   fuzzy = { implementation = 'lua' },
 })
 
+-- Language servers
+local capabilities = require('blink.cmp').get_lsp_capabilities()
+
 vim.lsp.config('tinymist', {
   cmd = { 'tinymist' },
   filetypes = { 'typst' },
-  capabilities = require('blink.cmp').get_lsp_capabilities(),
+  capabilities = capabilities,
 })
-vim.lsp.enable('tinymist')
+
+vim.lsp.config('clangd', {
+  cmd = { 'clangd' },
+  filetypes = { 'c', 'cpp' },
+  root_markers = { { '.clangd', 'compile_commands.json', 'compile_flags.txt' }, '.git' },
+  capabilities = capabilities,
+})
+
+vim.lsp.enable({ 'tinymist', 'clangd' })
